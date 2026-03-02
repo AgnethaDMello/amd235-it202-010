@@ -29,11 +29,15 @@ function printOdds($arr, $arrayNumber)
     // Start Solution Edits
     // set solution to $output_result variable
     // amd235, 3/1/26 - I can iterate through each array using foreach and check to see if the numbers are not divisible by 2 to determine if they are odd
-
+    $odd_array = [];
+    foreach ($arr as $value) {
+        if ($value % 2 == 1) {
     // amd235, 3/1/26 - After determining if the numbers are odd, I can use a conditional to store the odd values in an $output_result, adding the values, commas, and spaces as the function iterates through the arrays
-
+            $odd_array[] = $value;
+        }
+    }
     // amd235, 3/1/26 - Once the foreach is done running, I can print out the string containing the odd values
-
+    $output_result = implode(", ", $odd_array);
     // End Solution Edits
     printScenario1Output($output_result);
     echo "</div>";
