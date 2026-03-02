@@ -31,11 +31,11 @@ function sumValues($arr, $arrayNumber)
     $total = 0;
     // Start Solution Edits
     // Solve Challenge 1 here: Sum all values
-
+    // amd235, 3/1/26 - To sum all values, I can iterate through the array with foreach and add each value to $total
 
     // Solve Challenge 2 here: Format to 2 decimal places
+    // amd235, 3/1/26 - I can use number_format to change the value of $total to be a float with 2 decimal places and assign it to $modifiedTotal
     $modifiedTotal = "?";
-
     // End Solution Edits
     printScenario2Output($total, $modifiedTotal);
     echo "</div>";
