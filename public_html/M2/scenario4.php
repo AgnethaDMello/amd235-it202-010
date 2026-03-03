@@ -36,6 +36,18 @@ function transformText($arr, $arrayNumber) {
         // Step 2: Add/commit your outline of comments (required for full credit)
         // Step 3: Add code to solve the problem (add/commit as needed)
 
+        // amd235, 3/1/26 - To remove non-alphanumeric characters, I can use preg_replace() for the array and replace special characters in each array value with an empty string
+      
+        // amd235, 3/1/26 - To convert text to Title Case, I can change the strings to lowercase first, then use ucwords() to capitalize the first letter in each word
+       
+        // amd235, 3/1/26 - To remove excess spaces, I can use trim() for the leading/trailing spaces and preg_replace() the duplicate spaces with a singular space
+       
+        // amd235, 3/1/26 - I can assign the final string to $placeholderForModifiedPhrase after the previous steps
+       
+        // amd235, 3/1/26 - In order to extract the middle 3 characters, I can find the length using strlen() then divide it in half to reach the middle number, then add and subtract the middle number by 1 and create a substring
+        // amd235, 3/1/26 - To exclude the first and last characters for shorter phrases, I can say that if the length is less than or equal to five, then make a new substring without the first and last index, then assign the value
+        // amd235, 3/1/26 - Check if there are less than 3 characters, then make the value of $placeholderForMiddleCharacters "Not enough characters"
+
         // End Solution Edits
     
         printScenario4Transformations($index, $placeholderForModifiedPhrase, $placeholderForMiddleCharacters);
