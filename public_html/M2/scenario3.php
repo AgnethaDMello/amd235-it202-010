@@ -28,8 +28,10 @@ function bePositive($arr, $arrayNumber)
 
     $output = array_fill(0, count($arr), null); // Initialize output array
     // Start Solution Edits
-    
+    // amd235, 3/1/26 - I can take the length of the array using count, iterate through the array using for according to the array length (changing types to floats using floatval if necessary), then make each value positive by taking the absolute value of it
 
+    // amd235, 3/1/26 - I can store the original data type in a variable using gettype(), then change each value back to the data type after making it positive, and fill in each $output value using the corresponding index value
+    
     // End Solution Edits
     printScenario3Output($output);
     echo "</div>";
