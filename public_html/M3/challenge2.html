@@ -36,7 +36,7 @@ Requirements:
         </ul>
     </nav>
     <!-- Edit your UCID here -->
-    <header>Header Section (mt85)</header>
+    <header>Header Section (amd235)</header>
     <!-- Don't make any other edits to the HTML -->
     <div class="container">
         <aside id="left-sidebar">
@@ -96,8 +96,70 @@ Requirements:
 
 <script>
     /* Solve the button logic here by finding and attaching an appropriate event listener and logic*/
+    /* amd235, 3/9/26 - To solve the JavaScript, I used queryselectors to select the appropriate sidebar item and the button within it, then added an eventlisten to add or remove a "collapsed" class to the sidebar on click*/
+    const leftSidebar = document.querySelector('#left-sidebar');
+    const rightSidebar = document.querySelector('#right-sidebar');
+    const leftButton = leftSidebar.querySelector('button')
+    const rightButton = rightSidebar.querySelector('button')
+
+    leftButton.addEventListener("click", () => {
+        leftSidebar.classList.toggle("collapsed");
+    })
+    rightButton.addEventListener("click", () => {
+        rightSidebar.classList.toggle("collapsed");
+    })
 </script>
 
 <style>
     /* You're free to make whatever edits you need here, just don't override anything in the styles.css */
+    /* amd235, 3/9/26 - to accomplish the styling, I used flex to arrange the display, made the widths percentages to make them flexible, then made styling for the sidebars and buttons for when it would be toggled to be collapsed.*/
+    body {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+    }
+    header {
+        position: fixed;
+        width: 100%;
+        margin-top: 50px;
+    }
+    #left-sidebar {
+        width: 15%;
+        position: relative;
+    }
+    #right-sidebar {
+        width: 15%;
+        position: relative;
+    }
+    .content {
+        flex: 1;
+        height: 100vh;
+        overflow: scroll;
+    }
+    .container {
+        flex: 1;
+        display: flex;
+        height: 100%;
+        overflow: hidden;
+        margin-top: 20px;
+    }
+    button {
+        width: 100%;
+    }
+     #left-sidebar.collapsed, #right-sidebar.collapsed{
+        width: 0px;
+    }
+    #left-sidebar.collapsed ul, #right-sidebar.collapsed ul{
+        display: none;
+    }
+    #left-sidebar.collapsed button, #right-sidebar.collapsed button{
+        width: 40px;
+        position: absolute;
+    }
+    #left-sidebar button {
+        right: -40px;
+    }
+    #right-sidebar button {
+        left: -40px;
+    }
 </style>
