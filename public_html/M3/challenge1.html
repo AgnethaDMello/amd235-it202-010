@@ -27,7 +27,7 @@ Requirements:
         </ul>
     </nav>
     <!-- Edit your UCID here -->
-    <header>Header Section (mt85)</header>
+    <header>Header Section (amd235)</header>
     <!-- Don't make any other edits to the HTML -->
     <main>
         <div class="content">
@@ -55,7 +55,25 @@ Requirements:
 </html>
 <script src="util.js"></script>
 
+
 <style>
-    /* You're free to make whatever edits you need here, just don't override anything in the styles.css */
-    /* See the requirements at the top. If easier, you may copy/paste them here*/
+     /* amd235, 3/9/26 - To make sure the headers stayed in place, I used fixed and also assigned the footer to have 0 spacing from the bottom of the page. 
+     Then to make the content scroll independently, I made the html and body css have a full height and hid the overflow so all the content would not exceed the size of the page, then gave the content area the height to take up the viewport and gave it a scroll autoflow.*/
+    header {
+        position: fixed;
+        width: 100%;
+    }
+    footer {
+        position: fixed;
+        width: 100%;
+        bottom: 0;
+    }
+    html, body{
+        height: 100%;
+        overflow: hidden;
+    }
+    .content {
+        height: 100vh;
+        overflow-y: auto;
+    }
 </style>
