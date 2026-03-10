@@ -77,8 +77,67 @@ Requirements:
 
 <script>
     /* Solve the button logic here by finding and attaching an appropriate event listener and logic*/
+    /* amd235, 3/9/26 - To solve the logic, I created variables for each relevant html section with querySelector, then created a function to update the carousel information by moving the content to show the next content in the carousel, then I accounted for the indicies of each panel and filtered through them accordingly, making sure they could loop and go in the proper order.*/
+    const panels = document.querySelectorAll(".panel");
+    const container = document.querySelector(".carousel-container");
+    const buttons = document.querySelectorAll("button");
+    let index = 0;
+    
+    function updateCarousel() {
+        container.style.transform = `translateX(-${index*100}%)`;
+    }
+    
+    buttons[0].addEventListener("click", () => {
+        index--;
+        if (index < 0) {
+            index = panels.length - 1;
+        }
+        updateCarousel();
+    })
+    buttons[1].addEventListener("click", () => {
+        index++;
+        if (index >= panels.length) {
+            index = 0;
+        }
+        updateCarousel();
+    })
 </script>
 
 <style>
     /* You're free to make whatever edits you need here, just don't override anything in the styles.css */
+    /* amd235, 3/9/26 - to finish the styling, I set the appropriate widths and heights to each portion of the carousel, including the container and panels, then justified content and aligned items accordingly to make them centered when needed; the same applies for the buttons*/
+    body {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+    }
+    header {
+        position: fixed;
+        width: 100%;
+        margin-top: 50px;
+    }
+    .carousel {
+        width: 100%;
+        height: 100%;
+        flex: 1;
+        overflow: hidden;
+    }
+    .panel {
+        min-width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .carousel-container {
+        display: flex;
+        height: 40%;
+    }
+    nav:has(button) {
+        margin-top: 20px;
+        flex-direction: row;
+        justify-content: center;
+        display: flex;
+        gap: 20px;
+    }
 </style>
