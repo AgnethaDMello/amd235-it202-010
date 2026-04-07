@@ -51,12 +51,13 @@ function joinArrays($users, $activities) {
     $joined = []; // result array
     // Start edits
     
+    // amd235, 04/07/26 - i can use a foreach loop for the users with a foreach loop for the activities within it, then check to see if the ids for each match, then edit the joined array to include the mapped values
 
     // End edits
     echo "<pre>" . var_export($joined, true) . "</pre>";
 }
 
-$ucid = "mt85"; // replace with your UCID
+$ucid = "amd235"; // replace with your UCID
 printHeader($ucid, 3); 
 ?>
 <table>
