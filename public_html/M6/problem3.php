@@ -52,6 +52,18 @@ function joinArrays($users, $activities) {
     // Start edits
     
     // amd235, 04/07/26 - i can use a foreach loop for the users with a foreach loop for the activities within it, then check to see if the ids for each match, then edit the joined array to include the mapped values
+    foreach ($users as $user) {
+        foreach ($activities as $activity) {
+            if ($user["userId"] === $activity["userId"]) {
+                $joined[] = [
+                    "userId" => $user["userId"],
+                    "name" => $user["name"],
+                    "age" => $user["age"],
+                    "activity" => $activity["activity"]
+                ];
+            }
+        }
+    }
 
     // End edits
     echo "<pre>" . var_export($joined, true) . "</pre>";
