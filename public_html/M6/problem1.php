@@ -28,12 +28,14 @@ function processBirds($birds) {
     // TODO Objective: Extract the name, color, region into a separate multi-dimension array called $subset
     $subset = []; // result array
     // Start edits
-    
+
+    // amd235, 04/06/26 - i can iterate through $birds using foreach and map the attributes to each bird attribute
+
     // End edits
     echo "<pre>" . var_export($subset, true) . "</pre>";
    
 }
-$ucid = "mt85"; // replace with your UCID
+$ucid = "amd235"; // replace with your UCID
 printHeader($ucid, 1); 
 ?>
 <table>
