@@ -32,9 +32,20 @@ function processCars($cars) {
     // Start edits
 
     // amd235, 04/07/26 - I can set the current year using the date function
-    
+    $currentYear = date("Y");
     // amd235, 04/07/26 - I can use another foreach loop to go through the cars and set the age as the current year minus the car year, then use the age to determine if it is classic by comparing it to the classic age, and finally can make the result array by mapping the variables to the car variables
-
+    foreach ($cars as $car) {
+        $age = $currentYear - $car["year"];
+        $isClassic = $age >= $classic_age;
+        $processedCars[] = [
+            "id" => $car["id"],
+            "make" => $car["make"],
+            "model" => $car["model"],
+            "year" => $car["year"],
+            "age" => $age,
+            "isClassic" => $isClassic
+        ];
+    }
     // End edits
     echo "<pre>" . var_export($processedCars, true) . "</pre>";
     
