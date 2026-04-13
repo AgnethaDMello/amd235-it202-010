@@ -41,8 +41,13 @@ if (isset($_POST["email"], $_POST["password"], $_POST["confirm"])) {
         $hasError = true;
     }
 // 
-    $email = filter_var($email, FILTER_SANITIZE_EMAIL);
+/*     $email = filter_var($email, FILTER_SANITIZE_EMAIL);
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        echo "Invalid email address<br>";
+        $hasError = true;
+    } */
+    $email = sanitize_email($email);
+    if (!is_valid_email($email)) {
         echo "Invalid email address<br>";
         $hasError = true;
     }
