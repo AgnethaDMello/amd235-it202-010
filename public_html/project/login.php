@@ -66,6 +66,8 @@ require(__DIR__."/../../partials/nav.php");
                         unset($user["password"]); 
                         if (password_verify($password, $hash)) { 
                             echo "Welcome, $email!<br>";
+                            $_SESSION["user"] = $user;
+                            die(header("Location: landing.php"));
                         } else {
                             echo "Invalid password<br>";
                         }
