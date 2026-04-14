@@ -16,11 +16,38 @@ require(__DIR__ . "/../../partials/nav.php");
 </form>
 <script>
     function validate(form) {
-        //TODO 1: implement JavaScript validation (you'll do this on your own towards the end of Milestone1)
-        //ensure it returns false for an error and true for success
+        let errors = [];
 
+        const email = form.email.value.trim();
+        const password = form.password.value;
+        if (email === "") {
+            errors.push("Email/Username must not be empty.");
+        } else {
+            if (email.includes("@")) {
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailPattern.test(email)) {
+                    errors.push("Invalid email address.");
+                }
+            } else {
+                const usernamePattern = /^[a-z0-9_-]+$/;
+                if (!usernamePattern.test(email)) {
+                    errors.push("Username must be lowercase, alphanumerical, and can only contain _ or -.");
+                }
+            }
+        }
+
+        if (password === "") {
+            errors.push("Password must not be empty.");
+        } else if (password.length < 8) {
+            errors.push("Password must be at least 8 characters long.");
+        }
+
+        if (errors.length > 0) {
+            alert(errors.join("\n"));
+            return false;
+        }
         return true;
-    }
+}
 </script>
 <?php
 //TODO 2: add PHP Code
