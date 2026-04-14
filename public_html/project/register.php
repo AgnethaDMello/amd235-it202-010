@@ -3,22 +3,22 @@ require(__DIR__ . "/../../partials/nav.php");
 ?>
 <h3>Register</h3>
 <form onsubmit="return validate(this)" method="POST">
-    <div>
+    <div class="form-box">
         <label for="email">Email</label>
         <input id="email" type="email" name="email" required />
     </div>
-    <div>
+    <div class="form-box">
         <label for="username">Username</label>
         <input type="text" name="username" required maxlength="30" />
     </div>
-    <div>
+    <div class="form-box">
         <label for="pw">Password</label>
         <input type="password" id="pw" name="password" required minlength="8" />
     </div>
-    <div>
+    <div class="form-box">
         <label for="confirm">Confirm</label>
         <input type="password" name="confirm" required minlength="8" />
-    </div>
+    </div class="form-box">
     <input type="submit" value="Register" />
 </form>
 <script>

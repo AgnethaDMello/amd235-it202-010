@@ -4,11 +4,11 @@ require(__DIR__ . "/../../partials/nav.php");
 ?>
 <h3>Login</h3>
 <form onsubmit="return validate(this)" method="POST">
-    <div>
+    <div class="form-box">
         <label for="email">Email or Username</label>
         <input id="email" type="text" name="email" required />
     </div>
-    <div>
+    <div class="form-box">
         <label for="pw">Password</label>
         <input type="password" id="pw" name="password" required minlength="8" />
     </div>
