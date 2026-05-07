@@ -57,10 +57,10 @@ nav li {
     width: 125px;
     display: inline-block;
     place-items: center;
+    margin-left: 1rem;
 }
 
 nav ul {
-    text-align: center;
     margin-bottom: 2rem;
 }
 

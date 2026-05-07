@@ -59,7 +59,7 @@ require(__DIR__ . "/../../partials/nav.php");
         }
 
         if (errors.length > 0) {
-            alert(errors.join("\n"));
+            flash(errors.join("\n"));
             return false;
         }
         return true;
