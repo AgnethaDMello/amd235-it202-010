@@ -93,11 +93,11 @@ if (isset($_POST["username"])) {
     <input type="submit" value="Search" />
 </form>
 <!-- empty toggle form, inputs will use the form attribute to associate with this form -->
-<form id="toggleForm" method="POST"></form>
+<form id="toggleForm" class="bg-transparent border-0 h-auto" method="POST"></form>
 <?php if (isset($username) && !empty($username)) : ?>
     <input form="toggleForm" type="hidden" name="username" value="<?php se($username, false); ?>" />
 <?php endif; ?>
-<table>
+<table class="table table-striped table-hover table-sm">
     <thead>
         <th>Users</th>
         <th>Roles to Assign</th>
@@ -131,7 +131,7 @@ if (isset($_POST["username"])) {
         </tr>
     </tbody>
 </table>
-<input form="toggleForm" type="submit" value="Toggle Roles" />
+<input class="w-25 ms-0" form="toggleForm" type="submit" value="Toggle Roles" />
 
 <?php
 //note we need to go up 1 more directory

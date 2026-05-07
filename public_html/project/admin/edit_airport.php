@@ -99,7 +99,7 @@ $form = [
 ?>
 <div class="container-fluid">
     <h3>Edit Airport</h3>
-    <form method="POST">
+    <form method="POST" class="h-auto">
         <div class="mb-3">
             <label for="airport_name">Airport Name</label>
             <input type="text" name="airport_name" id="airport_name" placeholder="Airport Name" required>
@@ -120,7 +120,7 @@ $form = [
             <label for="icao">ICAO</label>
             <input type="text" maxlength="4" name="icao" id="icao" placeholder="ICAO" required value="<?php se($airport, "icao"); ?>">
         </div>
-        <input type="submit" value="Update" class="btn btn-primary">
+        <input type="submit" value="Update" class="btn btn-secondary">
     </form>
 
 </div>
