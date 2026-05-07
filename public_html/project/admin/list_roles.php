@@ -55,8 +55,10 @@ try {
     <input type="search" name="role" placeholder="Role Filter" value="<?php se($_POST, "role"); ?>" />
     <input type="submit" value="Search" />
 </form>
-<small>Note: If you disabled Admin, you won't be able to login as Admin again until you re-enable it (may require a manual table edit).</small>
-<table>
+<div class="text-center text-nowrap my-4">
+    <small>Note: If you disabled Admin, you won't be able to login as Admin again until you re-enable it (may require a manual table edit).</small>
+</div>
+<table class="table table-striped table-hover table-sm">
     <thead>
         <th>ID</th>
         <th>Name</th>
@@ -76,22 +78,24 @@ try {
                     <td><?php se($role, "name"); ?></td>
                     <td><?php se($role, "description"); ?></td>
                     <td><?php echo (se($role, "is_active", 0, false) ? "active" : "disabled"); ?></td>
-                    <td>
-                        <!-- nested form to handle toggling the role -->
-                        <form method="POST">
-                            <!-- hidden field to carry the id, the user shouldn't be prompted to edit this-->
-                            <input type="hidden" name="role_id" value="<?php se($role, 'id'); ?>" />
-                            <!-- used to persist the search criteria since this is a different form -->
-                            <?php if (isset($search) && !empty($search)) : ?>
-                                <input type="hidden" name="role" value="<?php se($search, null); ?>" />
-                            <?php endif; ?>
-                            <!-- toggle button to change the role's active status -->
-                            <?php if (se($role, "is_active", 0, false)) : ?>
-                                <input type="submit" value="Disable" />
-                            <?php else : ?>
-                                <input type="submit" value="Enable" />
-                            <?php endif; ?>
-                        </form>
+                    <td class="text-center align-middle">
+                        <div class="d-flex justify-content-center">
+                            <!-- nested form to handle toggling the role -->
+                            <form class="w-100 border-0 bg-transparent h-auto" method="POST">
+                                <!-- hidden field to carry the id, the user shouldn't be prompted to edit this-->
+                                <input type="hidden" name="role_id" value="<?php se($role, 'id'); ?>" />
+                                <!-- used to persist the search criteria since this is a different form -->
+                                <?php if (isset($search) && !empty($search)) : ?>
+                                    <input type="hidden" name="role" value="<?php se($search, null); ?>" />
+                                <?php endif; ?>
+                                <!-- toggle button to change the role's active status -->
+                                <?php if (se($role, "is_active", 0, false)) : ?>
+                                    <input type="submit" value="Disable" />
+                                <?php else : ?>
+                                    <input type="submit" value="Enable" />
+                                <?php endif; ?>
+                            </form>
+                        </div>
                     </td>
                 </tr>
             <?php endforeach; ?>

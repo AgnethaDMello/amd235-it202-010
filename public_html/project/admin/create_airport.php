@@ -105,12 +105,12 @@ $form = [
 ?>
 <div class="container-fluid">
     <h3>Create or Fetch Airport</h3>
-    <ul class="nav nav-tabs">
+    <ul class="nav nav-tabs justify-content-center">
         <li class="nav-item">
-            <a class="nav-link bg-success" href="#" onclick="switchTab('create')">Fetch</a>
+            <a class="nav-link bg-warning text-dark" href="#" onclick="switchTab('create')">Fetch</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link bg-success" href="#" onclick="switchTab('fetch')">Create</a>
+            <a class="nav-link bg-warning text-dark" href="#" onclick="switchTab('fetch')">Create</a>
         </li>
     </ul>
     <div id="fetch" class="tab-target">
@@ -120,11 +120,11 @@ $form = [
                 <input type="search" name="keyword" id="keyword" placeholder="Company keyword" required>
             </div>
             <input type="hidden" name="action" value="fetch">
-            <input type="submit" value="Fetch" class="btn btn-primary">
+            <input type="submit" value="Fetch" class="btn btn-secondary">
         </form>
     </div>
     <div id="create" style="display: none;" class="tab-target">
-        <form method="POST">
+        <form method="POST" class="h-auto">
             <div class="mb-3">
                 <label for="airport_name">Airport Name</label>
                 <input type="text" name="airport_name" id="airport_name" placeholder="Airport Name" required>
@@ -147,7 +147,7 @@ $form = [
             </div>
 
             <input type="hidden" name="action" value="create">
-            <input type="submit" value="Create" class="btn btn-primary">
+            <input type="submit" value="Create" class="btn btn-secondary">
         </form>
     </div>
 </div>
