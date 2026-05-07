@@ -1,0 +1,132 @@
+/* Moved from flash.php*/
+/* Define basic colors for standard bootstrap alert classes, scoped to .container#flash */
+/* This will be later moved into a separate CSS file in a future lesson */
+/* And one we add bootstrap, we will use the bootstrap classes instead of these */
+
+.container#flash {
+
+    .alert {
+        padding: 1rem;
+        border-radius: 0.25rem;
+        font-size: 1rem;
+    }
+
+    .alert-primary {
+        background-color: #cfe2ff;
+        color: #084298;
+    }
+
+    .alert-secondary {
+        background-color: #e2e3e5;
+        color: #41464b;
+    }
+
+    .alert-success {
+        background-color: #d1e7dd;
+        color: #0f5132;
+    }
+
+    .alert-danger {
+        background-color: #f8d7da;
+        color: #842029;
+    }
+
+    .alert-warning {
+        background-color: #fff3cd;
+        color: #664d03;
+    }
+
+    .alert-info {
+        background-color: #cff4fc;
+        color: #055160;
+    }
+
+    .alert-light {
+        background-color: #fefefe;
+        color: #636464;
+    }
+
+    .alert-dark {
+        background-color: #212529;
+        color: #fff;
+    }
+}
+/* Update the below for Milestone 1 requirements */
+nav li {
+    background-color: rgb(240, 219, 195);
+    width: 125px;
+    display: inline-block;
+    place-items: center;
+}
+
+nav ul {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+nav li a {
+    color: rgb(0, 0, 0);
+    padding: 15px;
+    font-size: 1.5rem;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+nav li a:hover {
+    color: rgb(18, 50, 165);
+}
+label{
+    padding: 2px;
+    display: block;
+    width: 90%;
+    margin-left: 2%;
+}
+input {
+    padding: .25rem;
+    margin: 7px;
+    width: 90%;
+    box-sizing: border-box;
+}
+input[type="submit"]{
+    margin-left: 5%;
+}
+
+form,h3 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+h3 {
+    font-size: 4rem;
+    margin: 0;
+    margin-bottom: 2rem;
+}
+
+form {
+    border: black solid 3px;
+    width: 30%;
+    height: 30rem;
+    background-color: white;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 1rem;
+}
+
+.form-box {
+    width: 100%;
+    justify-content: center;
+    margin-left: 3.5%;
+}
+
+label, input {
+    display: block;
+}
+
+body {
+    background-color: rgb(248, 246, 231);
+    color: rgb(0, 0, 0);
+}
