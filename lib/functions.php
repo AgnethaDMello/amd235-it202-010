@@ -22,4 +22,6 @@ require(__DIR__ . "/reset_session.php");
 require(__DIR__ . "/api_helper.php");
 //airport api
 require(__DIR__ . "/airport_api.php");
+//db helpers
+require(__DIR__ . "/db_helpers.php");
 ?>

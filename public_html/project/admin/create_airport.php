@@ -44,54 +44,24 @@ if (isset($_POST["action"])) {
     //insert data - Below should only really need the table name changes
     // the query building should work for all regular inserts
     if (count($airports) > 0) {
-        $db = getDB();
-        foreach ($airports as $row) {
-            $required = ["airport_name", "city", "state_region", "country_name", "icao"];
-
-            foreach ($required as $field) {
-                if (empty($row[$field])) {
-                    flash("Missing required field: $field", "danger");
-                    continue 2;
-                }
+        error_log("Transformed airports " . var_export($airports, true));
+        try {
+            $r = insert("IT202-SP26-Airports", $airports,["debug"=>true,"update_duplicate"=>true]);
+            if ($r["lastInsertId"] || $r["rowCount"] > 0) {
+                flash("Inserted record " . $r["lastInsertId"], "success");
+            } else {
+                flash("Error inserting record", "warning");
             }
-            $columns = [];
-            $placeholders = [];
-            $params = [];
-            foreach ($row as $k => $v) {
-                if (!in_array($k, $required)) {
-                    continue;
-                }
-                if ($v === "" || $v === null) {
-                    continue;
-                }
-                if ($k === "icao") {
-                    $v = strtoupper($v);
-                }
-                $columns[] = "`$k`";
-                $placeholders[] = ":$k";
-                $params[":$k"] = $v;
-            }
-            if (empty($columns)) {
-                flash("No valid airport data to insert", "danger");
-                continue;
-            }
-            $query = "INSERT INTO `IT202-SP26-Airports` (" .
-                implode(",", $columns) .
-                ") VALUES (" .
-                implode(",", $placeholders) .
-                ")";
-            try {
-                $stmt = $db->prepare($query);
-                $stmt->execute($params);
-
-                flash("Inserted record " . $db->lastInsertId(), "success");
-            } catch (PDOException $e) {
-                error_log("Insert error: " . $e->getMessage());
-                flash("Failed to insert airport", "danger");
-            }
+        } catch (PDOException $e) {
+            error_log("Something broke with the query" . var_export($e, true));
+            flash("An error occurred", "danger");
+        }
+        catch(Exception $e) {
+            error_log("Something broke with the query" . var_export($e, true));
+            flash("An error occurred: " . $e->getMessage(), "danger");
         }
     } else {
-        flash("No airport fetched or provided", "warning");
+        flash("No company fetched or provided", "warning");
     }
 }
 
