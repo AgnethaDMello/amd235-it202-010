@@ -25,6 +25,7 @@ require(__DIR__."/../lib/functions.php");
 ?>
 <link rel="stylesheet" href="<?php echo $BASE_PATH; ?>/styles.css">
 <script src="<?php echo $BASE_PATH; ?>/helpers.js"></script>
+<script src="https://matttoegel.github.io/IT202-Utils/submission-utils.js"></script>
 <nav>
     <ul>
         <?php if (is_logged_in()) : ?>
