@@ -13,7 +13,7 @@ if (!has_role("Admin")) {
 //TODO handle stock fetch
 if (isset($_POST["action"])) {
     $action = $_POST["action"];
-    $keyword =  strtoupper(se($_POST, "airport_name", "", false));
+    $keyword =  strtoupper(se($_POST, "keyword", "", false));
     $airports = [];
 
     if ($action === "fetch") {
