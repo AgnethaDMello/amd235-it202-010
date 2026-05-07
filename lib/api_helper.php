@@ -51,15 +51,17 @@ function _sendRequest($url, $key, $data = [], $method = 'GET', $isRapidAPI = tru
     } else {
         $options[CURLOPT_URL] = $url;
         $options[CURLOPT_POST] = true;
-        $options[CURLOPT_POSTFIELDS] = http_build_query($data);
-    }
+        $headers[] = "Content-Type: application/json";
+        $options[CURLOPT_HTTPHEADER] = $headers;
+        $options[CURLOPT_POSTFIELDS] = json_encode($data);
+}
     //error_log("curl options: " . var_export($options, true));
     curl_setopt_array($curl, $options);
 
     $response = curl_exec($curl);
     $err = curl_error($curl);
 
-    curl_close($curl);
+    // curl_close($curl);
 
     if ($err) {
         throw new Exception($err);
