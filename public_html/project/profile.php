@@ -175,20 +175,63 @@ if (isset($_POST["currentPassword"], $_POST["newPassword"], $_POST["confirmPassw
 </form>
 
 <script>
-    function validate(form) {
-        let pw = form.newPassword.value;
-        let con = form.confirmPassword.value;
+function validate(form) {
+        let email = form.email.value.trim();
+        let username = form.username.value.trim();
+        let currentPw = form.currentPassword.value;
+        let newPw = form.newPassword.value;
+        let confirmPw = form.confirmPassword.value;
         let isValid = true;
-        //TODO add other client side validation....
 
-        //example of using flash via javascript
-        //find the flash container, create a new element, appendChild
-        // NOTE: we'll extract the flash code to a function later
-        if (pw !== con) { // first JS validation example
-            flash("Password and confirm password must match", "danger");
+        if (email.length === 0) {
+            flash("Email must not be empty", "danger");
+            isValid = false;
+        } else {
+            let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                flash("Invalid email address", "danger");
+                isValid = false;
+            }
+        }
+        let usernameRegex = /^[a-z0-9_-]+$/;
+        if (!usernameRegex.test(username)) {
+            flash(
+                "Username must be lowercase, alphanumerical, and can only contain _ or -",
+                "danger"
+            );
             isValid = false;
         }
-        // returning false will prevent the form from submitting
+        if (
+            currentPw.length > 0 ||
+            newPw.length > 0 ||
+            confirmPw.length > 0
+        ) {
+            if (
+                currentPw.length === 0 ||
+                newPw.length === 0 ||
+                confirmPw.length === 0
+            ) {
+                flash(
+                    "All password fields are required to change password",
+                    "danger"
+                );
+                isValid = false;
+            }
+            if (newPw.length > 0 && newPw.length < 8) {
+                flash(
+                    "Password must be at least 8 characters long",
+                    "danger"
+                );
+                isValid = false;
+            }
+            if (newPw !== confirmPw) {
+                flash(
+                    "Password and confirm password must match",
+                    "danger"
+                );
+                isValid = false;
+            }
+        }
         return isValid;
     }
 </script>
