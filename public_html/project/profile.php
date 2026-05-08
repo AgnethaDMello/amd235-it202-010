@@ -3,6 +3,9 @@ require_once(__DIR__ . "/../../partials/nav.php");
 if (!is_logged_in()) {
     die(header("Location: login.php"));
 }
+echo "<pre>";
+var_export($_SESSION["user"]);
+echo "</pre>";
 ?>
 <?php
 $user_id = get_user_id(); // get id from session
