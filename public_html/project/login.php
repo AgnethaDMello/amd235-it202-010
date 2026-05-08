@@ -116,13 +116,14 @@ if (isset($_POST["email"], $_POST["password"])) {
                                 JOIN UserRoles on Roles.id = UserRoles.role_id
                                 where UserRoles.user_id = :user_id and Roles.is_active = 1 
                                 and UserRoles.is_active = 1");
-                            $stmt->execute([":user_id" => get_user_id()]);
+                            $stmt->execute([":user_id" => $user["id"]]);
                             $roles = $stmt->fetchAll(PDO::FETCH_ASSOC); //fetch all since we'll want multiple
+                            error_log("Roles: " . var_export($roles, true));
                         } catch (Exception $e) {
-                            error_log(var_export($e, true));
+                            error_log("Role Load Error: " . var_export($e, true));
                         }
                         //save roles or empty array
-                        $_SESSION["user"]["roles"] = isset($roles) ? $roles : [];
+                        $_SESSION["user"]["roles"] = $roles ?? [];
 
                         die(header("Location: landing.php"));
                     } else {
