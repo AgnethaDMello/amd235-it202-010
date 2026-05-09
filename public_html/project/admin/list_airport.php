@@ -9,6 +9,11 @@ if (!has_role("Admin")) {
 
 $limit = se($_GET, "limit", 100, false);
 $limit = intval($limit);
+if ($limit < 1) {
+    $limit = 1;
+} else if ($limit > 100 || $limit < 0) {
+    $limit = 10;
+}
 $search    = trim(se($_GET, "search", "", false));
 $where_sql = "";
 $params    = [];
@@ -65,6 +70,9 @@ $current_url = urlencode($_SERVER["REQUEST_URI"]);
                 placeholder="Search by name, city, state, country, or ICAO..."
                 value="<?php echo htmlspecialchars($search); ?>">
             <input type="hidden" name="limit" value="<?php echo htmlspecialchars($limit); ?>">
+            <label class="form-label" for="limit">Limit (1-100)</label>
+            <input type="number" id="limit" name="limit" class="form-control" 
+               value="<?php echo htmlspecialchars($limit); ?>">
             <button type="submit" class="btn btn-success text-nowrap m-2">Search</button>
             <?php if ($search !== "") : ?>
                 <a href="?" class="btn btn-outline-danger text-nowrap m-2">Clear</a>
