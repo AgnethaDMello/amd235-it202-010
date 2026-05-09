@@ -67,7 +67,7 @@ $current_url = urlencode($_SERVER["REQUEST_URI"]);
             <input type="hidden" name="limit" value="<?php echo htmlspecialchars($limit); ?>">
             <button type="submit" class="btn btn-success text-nowrap m-2">Search</button>
             <?php if ($search !== "") : ?>
-                <a href="?" class="btn btn-outline-secondary text-nowrap m-2">Clear</a>
+                <a href="?" class="btn btn-outline-danger text-nowrap m-2">Clear</a>
             <?php endif; ?>
         </form>    
         <?php if (count($results) == 0) : ?>
