@@ -45,6 +45,11 @@ require(__DIR__."/../lib/functions.php");
                     <li class="nav-item">
                         <a class="nav-link text-center" aria-current="page" href="<?php get_url('profile.php', true); ?>">Profile</a>
                     </li>
+                    <?php if (!has_role("Admin")) : ?>
+                        <li class="nav-item">
+                            <a class="nav-link text-center" aria-current="page" href="<?php get_url('gen_list_airport.php', true); ?>">List Airports</a>
+                        </li>
+                    <?php endif; ?>
                 <?php endif; ?>
                 <?php if (!is_logged_in()) : ?>
                     <li class="nav-item">
@@ -54,7 +59,7 @@ require(__DIR__."/../lib/functions.php");
                         <a class="nav-link text-center" aria-current="page" href="<?php get_url('register.php', true); ?>">Register</a>
                     </li>
                 <?php endif; ?>
-                <?php if (has_role("Admin")) : ?>
+                <?php if (is_logged_in() && has_role("Admin")) : ?>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle justify-content-center text-center" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             Roles
@@ -71,7 +76,7 @@ require(__DIR__."/../lib/functions.php");
                         </ul>
                     </li>
                 <?php endif; ?>
-                <?php if (has_role("Admin")) : ?>
+                <?php if (is_logged_in() && has_role("Admin")) : ?>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle justify-content-center text-center" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             Airports
@@ -79,7 +84,7 @@ require(__DIR__."/../lib/functions.php");
                         <ul class="dropdown-menu">
                             <li><a class="dropdown-item h6" aria-current="page" href="<?php get_url('admin/create_airport.php', true); ?>">Create Airport</a>
                             </li>
-                            <li><a class="dropdown-item h6" aria-current="page" href="<?php get_url('admin/list_airport.php', true); ?>">List Airport</a>
+                            <li><a class="dropdown-item h6" aria-current="page" href="<?php get_url('admin/list_airport.php', true); ?>">List Airports</a>
                             </li>
                         </ul>
                     </li>
