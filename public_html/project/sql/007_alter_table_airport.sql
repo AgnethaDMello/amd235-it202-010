@@ -1,0 +1,1 @@
+ALTER TABLE `IT202-SP26-Airports` ADD UNIQUE (icao);

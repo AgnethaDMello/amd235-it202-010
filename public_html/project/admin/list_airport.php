@@ -7,19 +7,29 @@ if (!has_role("Admin")) {
     die(header("Location: " . get_url("landing.php")));
 }
 
+$limit = se($_GET, "limit", 100, false);
+$limit = intval($limit);
 
-$query = "SELECT id, icao, iata, airport_name, city, state_region, country_code, country_name, latitude, longitude, timezone, is_api FROM `IT202-SP26-Airports` ORDER BY created DESC LIMIT 25";
+if ($limit < 1 || $limit > 100) {
+    $limit = 10;
+}
+
+$query = "SELECT id, icao, iata, airport_name, city, state_region, country_code, country_name, latitude, longitude, timezone, is_api 
+FROM `IT202-SP26-Airports`
+ORDER BY created DESC
+LIMIT :limit";
 $db = getDB();
 $stmt = $db->prepare($query);
 $results = [];
 try {
+    $stmt->bindValue(":limit", $limit, PDO::PARAM_INT);
     $stmt->execute();
     $r = $stmt->fetchAll();
     if ($r) {
         $results = $r;
     }
 } catch (PDOException $e) {
-    error_log("Error fetching stocks " . var_export($e, true));
+    error_log("Error fetching airports " . var_export($e, true));
     flash("Unhandled error occurred", "danger");
 }
 ?>
@@ -28,10 +38,10 @@ try {
     <?php if (count($results) == 0) : ?>
     <p>No results to show</p>
 <?php else : ?>
-    <table class="table">
+    <table class="table table-bordered">
         <?php foreach ($results as $index => $record) : ?>
             <?php if ($index == 0) : ?>
-                <thead>
+                <thead class="table-active">
                     <?php foreach ($record as $column => $value) : ?>
                         <th><?php se($column); ?></th>
                     <?php endforeach; ?>
