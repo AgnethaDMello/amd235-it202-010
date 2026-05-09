@@ -25,10 +25,10 @@ function se($v, $k = null, $default = "", $isEcho = true, $raw = false) {
             $returnValue = $default;
         }
     }
-    if (!isset($returnValue)) {
+    if (!isset($returnValue) || is_null($returnValue)) {
         $returnValue = $default;
     }
-    $safeValue = $raw ? $returnValue : htmlspecialchars($returnValue, ENT_QUOTES);
+    $safeValue = $raw ? $returnValue : htmlspecialchars((string) $returnValue, ENT_QUOTES);
     if ($isEcho) {
         echo $safeValue;
     } else {
